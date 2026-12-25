@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Keyword ``Piaget'' starts with a capital
+log-no: Keyword ``memory''
+log-no: Keyword ``attention''
+log-no: Keywords are not printed

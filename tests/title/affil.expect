@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-5: superscripts when several affiliations; an author with two gets "1,2".
+log-no: ^! 
+log-no: Overfull
+apatest: title-superscripts = 3
+text-order: A One < B Two < C Three < Department of Psychology < Faculty of Education
+# R-TITLE-5 (EN 2.3): a space between the affiliation numeral and the text; a superscript comma and space between numerals.
+text: 1 Department of Psychology
+text: One1, 2

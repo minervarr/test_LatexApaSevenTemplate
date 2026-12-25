@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P5-02: lint + tests + examples on a pinned TeX Live.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Pinned by year. Golden PNGs are compared with a pixel tolerance (tests/run.py,
+    # default 0.5 %, fuzz 5 %), so small renderer differences do not fail the build.
+    # TL2026 is the current release, published as `latest` (checked on Docker Hub 2026-12-05;
+    # TL<year>-historic tags appear only after a year is frozen). Switch to TL2026-historic then.
+    container:
+      image: texlive/texlive:latest
+    env:
+      APAX_TEST_OUT: build/ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install helper tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends make python3 poppler-utils imagemagick qpdf
+          # chktex (from TeX Live) does not find its global chktexrc in this image; without it no
+          # output format exists and `chktex -v0` fails. ~/.chktexrc is always read.
+          cp "$(kpsewhich -var-value TEXMFDIST)/chktex/chktexrc" "$HOME/.chktexrc"
+      - name: Diagnostics (tool versions, first LaTeX error)
+        if: always()
+        shell: bash {0}
+        run: |
+          { echo "chktex:"; which -a chktex; chktex --version | head -1
+            echo "chktexrc:"; ls -l /etc/texmf/chktex/chktexrc /usr/local/texlive/*/texmf-dist/chktex/chktexrc 2>&1
+            echo "latex-lab:"; grep -h "ProvidesFile\|ProvidesPackage" $(kpsewhich latex-lab-block.sty latex-lab-blocks.sty latex-lab-testphase-block.sty 2>/dev/null) 2>&1 | head -3
+            kpsewhich -all latex-lab-block.sty latex-lab-blocks.sty 2>&1
+            echo "first error:"; printf '\\DocumentMetadata{lang=en,pdfstandard=ua-2,tagging=on}\n\\documentclass{apa7x}\\begin{document}x\\end{document}\n' > diag.tex
+            TEXINPUTS=tex//: lualatex -interaction=nonstopmode diag.tex >/dev/null 2>&1; grep -m1 -A14 "^!" diag.log
+          } 2>&1 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}' | { read -r -d '' m; echo "::warning title=diagnostics::$m"; }
+      - name: Lint, test, examples
+        run: scripts/ci.sh
+      - name: Upload failure artifacts (PDFs, logs, snapshot diffs)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apa7x-test-output
+          path: build/ci
+          if-no-files-found: ignore
