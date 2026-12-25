@@ -24,4 +24,8 @@ for repo in repos:
             shutil.copytree(s, d, dirs_exist_ok=True, copy_function=shutil.copy2)
         else:
             shutil.copy2(s, d)
+# The united-tree Makefile (all original targets: test, lint, examples, dist, status...) replaces the
+# trimmed Makefile of src_ inside the stage only; src_ keeps just build/install/uninstall/clean/package.
+shutil.copy2(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage.Makefile"),
+             os.path.join(stage, "Makefile"))
 print("stage ready:", stage)

@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# NOTE: this workflow assumes the UNITED tree of the original single repository (one checkout with
+# tex/, tests/, docs/, templates/). In the split it must check out the three siblings
+# (src_/doc_/test_LatexApaSevenTemplate) side by side, then run
+#   cmake -S test_LatexApaSevenTemplate -B build-tests && ctest --test-dir build-tests --output-on-failure
+# (or cd build-tests/stage && scripts/ci.sh). It is NOT adapted yet.
 # P5-02: lint + tests + examples on a pinned TeX Live.
 name: ci
 
