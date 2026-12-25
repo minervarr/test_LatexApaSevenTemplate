@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # NOTE: this script assumes the UNITED tree of the original single repository (tex/, tests/, docs/,
 # templates/, Makefile with lint/test/examples). In the three-repository split it does NOT run as is
-# from test_LatexApaSevenTemplate. To run it with the three siblings: configure and build the stage
-#   cmake -S test_LatexApaSevenTemplate -B build-tests     (needs ../src_... and ../doc_... siblings)
+# from test-latex-apa7-template. To run it with the three siblings: configure and build the stage
+#   cmake -S test-latex-apa7-template -B build-tests     (needs ../src_... and ../doc_... siblings)
 # and then run it inside the assembled tree:  cd build-tests/stage && scripts/ci.sh
 # (or simply: ctest --test-dir build-tests, which registers the same checks).
 # P5-02: the CI entry point. Runs the same checks locally and on GitHub Actions.

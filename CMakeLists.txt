@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# test_LatexApaSevenTemplate: tests, examples and checks of the LaTeX class apa7x.
-# The class lives in a SIBLING repository (src_LatexApaSevenTemplate); the documentation (that several
-# tests read: docs/, documentationApa/, tasks/) in doc_LatexApaSevenTemplate. Nothing is nested.
+# test-latex-apa7-template: tests, examples and checks of the LaTeX class apa7x.
+# The class lives in a SIBLING repository (src-latex-apa7-template); the documentation (that several
+# tests read: docs/, documentationApa/, tasks/) in doc-latex-apa7-template. Nothing is nested.
 #
-#   cmake -S test_LatexApaSevenTemplate -B build && ctest --test-dir build --output-on-failure
+#   cmake -S test-latex-apa7-template -B build && ctest --test-dir build --output-on-failure
 #
 # The original tools expect ONE tree (tex/, tests/, docs/, templates/, ...).  The three repositories
 # are therefore copied into <build>/stage (see cmake/stage.py) and the ORIGINAL commands run there.
@@ -11,19 +11,19 @@
 cmake_minimum_required(VERSION 3.22)
 project(latexapa_tests NONE)
 
-set(LATEXAPA_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_LatexApaSevenTemplate" CACHE PATH
-    "Path of the class repository (src_LatexApaSevenTemplate)")
-set(LATEXAPA_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_LatexApaSevenTemplate" CACHE PATH
-    "Path of the documentation repository (doc_LatexApaSevenTemplate)")
+set(LATEXAPA_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-latex-apa7-template" CACHE PATH
+    "Path of the class repository (src-latex-apa7-template)")
+set(LATEXAPA_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-latex-apa7-template" CACHE PATH
+    "Path of the documentation repository (doc-latex-apa7-template)")
 get_filename_component(LATEXAPA_SRC_DIR "${LATEXAPA_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(LATEXAPA_DOC_DIR "${LATEXAPA_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${LATEXAPA_SRC_DIR}/tex/apa7x.cls")
   message(FATAL_ERROR
-    "test_LatexApaSevenTemplate: the class (src_LatexApaSevenTemplate) was not found at '${LATEXAPA_SRC_DIR}'.\n"
-    "Clone/place src_LatexApaSevenTemplate next to test_LatexApaSevenTemplate, or pass -DLATEXAPA_SRC_DIR=/path/to/src_LatexApaSevenTemplate.")
+    "test-latex-apa7-template: the class (src-latex-apa7-template) was not found at '${LATEXAPA_SRC_DIR}'.\n"
+    "Clone/place src-latex-apa7-template next to test-latex-apa7-template, or pass -DLATEXAPA_SRC_DIR=/path/to/src-latex-apa7-template.")
 endif()
 if(NOT EXISTS "${LATEXAPA_DOC_DIR}/docs")
-  message(WARNING "test_LatexApaSevenTemplate: doc_LatexApaSevenTemplate not found at '${LATEXAPA_DOC_DIR}'; "
+  message(WARNING "test-latex-apa7-template: doc-latex-apa7-template not found at '${LATEXAPA_DOC_DIR}'; "
                   "the tests that read docs/ or documentationApa/ will fail.")
 endif()
 
@@ -36,7 +36,7 @@ set(STAGER ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/cmake/stage.py
            ${STAGE} ${LATEXAPA_SRC_DIR} ${LATEXAPA_DOC_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
 execute_process(COMMAND ${STAGER} RESULT_VARIABLE _rc OUTPUT_QUIET)
 if(NOT _rc EQUAL 0)
-  message(FATAL_ERROR "test_LatexApaSevenTemplate: could not assemble the stage in ${STAGE}")
+  message(FATAL_ERROR "test-latex-apa7-template: could not assemble the stage in ${STAGE}")
 endif()
 
 set(STEP ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/cmake/run_step.py ${STAGE} ${OUT})
