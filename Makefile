@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# src-latex-apa7-template: only build / install / uninstall / clean / package live here.
-# The other original targets need the whole tree and live in test-latex-apa7-template.
+# src_LatexApaSevenTemplate: only build / install / uninstall / clean / package live here.
+# The other original targets need the whole tree and live in test_LatexApaSevenTemplate.
 .PHONY: build clean install uninstall package status ready check-roadmap test lint examples dist
 
 # Compile a starter from templates/ (default stu-en; STARTER=man-es etc.). Output: build/ (or $$APAX_OUT).
@@ -31,8 +31,8 @@ uninstall:
 package:
 	scripts/build-package.sh
 
-# Targets that live in test-latex-apa7-template (they need the united tree: tests/, docs/, ROADMAP.tex...).
+# Targets that live in test_LatexApaSevenTemplate (they need the united tree: tests/, docs/, ROADMAP.tex...).
 status ready check-roadmap test lint examples dist:
-	@echo "make $@: este objetivo vive en test-latex-apa7-template: usa ctest"; \
-	echo "  (cmake -S ../test-latex-apa7-template -B build-tests && ctest --test-dir build-tests)"; \
+	@echo "make $@: este objetivo vive en test_LatexApaSevenTemplate: usa ctest"; \
+	echo "  (cmake -S ../test_LatexApaSevenTemplate -B build-tests && ctest --test-dir build-tests)"; \
 	exit 1

@@ -20,7 +20,7 @@ pkgver=0.0.0.r0.g0000000
 pkgrel=1
 pkgdesc='LuaLaTeX class for APA 7th-edition papers (English and Spanish), tagged PDF by default'
 arch=('any')
-url='https://github.com/minervarr/src-latex-apa7-template'
+url='https://github.com/minervarr/src_LatexApaSevenTemplate'
 license=('AGPL-3.0-or-later')
 
 # Names checked with `pacman -Qo` against the files the class loads:
@@ -38,7 +38,7 @@ provides=('apa7x')
 conflicts=('apa7x')
 
 # APA7X_LOCAL_SRC swaps the GitHub clone for the local checkout: same commits, no download.
-_repo="git+https://github.com/minervarr/src-latex-apa7-template.git"
+_repo="git+https://github.com/minervarr/src_LatexApaSevenTemplate.git"
 [[ -n "${APA7X_LOCAL_SRC:-}" ]] && _repo="git+file://${APA7X_LOCAL_SRC}"
 
 source=("apa7x::${_repo}#branch=main"
@@ -67,7 +67,7 @@ package() {
     find "${_tpl}" -type d -exec chmod 755 {} +
     find "${_tpl}" -type f -exec chmod 644 {} +
 
-    # Documentation lives in the sibling repository doc-latex-apa7-template and is
+    # Documentation lives in the sibling repository doc_LatexApaSevenTemplate and is
     # not packaged from here (src_ must not depend on doc_).
 
     install -Dm755 "${srcdir}/apa7x-new-paper" "${pkgdir}/usr/bin/apa7x-new-paper"
